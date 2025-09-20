@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}เข้าสู่ระบบ | {{ super() }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>เข้าสู่ระบบ</h2>
+  <form method="post" action="{{ url_for('auth.login_post') }}">
+    <div>
+      <label>อีเมล</label><br>
+      <input name="email" type="email" required style="width:300px;padding:8px">
+    </div>
+    <div style="margin-top:8px">
+      <label>รหัสผ่าน</label><br>
+      <input name="password" type="password" required style="width:300px;padding:8px">
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn primary" type="submit">เข้าสู่ระบบ</button>
+    </div>
+    <p style="margin-top:8px;color:#666">
+      (ข้อมูลตัวอย่างจาก seed: อีเมลเช่น <code>narin@example.com</code> / รหัสผ่าน <code>123456</code>)
+    </p>
+  </form>
+  
+</div>
+{% endblock %}

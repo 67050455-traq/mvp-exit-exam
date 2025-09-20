@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}โปรไฟล์ของฉัน | {{ super() }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>โปรไฟล์ของฉัน</h2>
+  <p><strong>รหัสนักเรียน:</strong> {{ current_user.student_id }}</p>
+  <p><strong>ชื่อ-สกุล:</strong> {{ current_user.full_name }}</p>
+  <p><strong>อายุ:</strong> {{ current_user.age_years() }} ปี</p>
+  <p><strong>โรงเรียน:</strong> {{ current_user.school }}</p>
+  <p><strong>อีเมล:</strong> {{ current_user.email }}</p>
+</div>
+
+<div class="card">
+  <h3>วิชาที่ลงทะเบียนแล้ว</h3>
+  {% if enrollments %}
+  <table>
+    <thead>
+      <tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>เกรด</th></tr>
+    </thead>
+    <tbody>
+      {% for code, name, grade in enrollments %}
+      <tr>
+        <td>{{ code }}</td>
+        <td>{{ name }}</td>
+        <td>{{ grade or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>ยังไม่มีรายวิชาที่ลงทะเบียน</p>
+  {% endif %}
+</div>
+{% endblock %}

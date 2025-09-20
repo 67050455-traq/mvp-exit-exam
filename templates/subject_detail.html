@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}รายละเอียดวิชา | {{ super() }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ sub.subject_code }} — {{ sub.name }}</h2>
+  <p><strong>หน่วยกิต:</strong> {{ sub.credits }}</p>
+  <p><strong>อาจารย์ผู้สอน:</strong> {{ sub.instructor }}</p>
+  <p><strong>วิชาบังคับก่อน:</strong> {{ sub.prereq_code or 'ไม่มี' }}</p>
+  <p>
+    <strong>จำนวนรับสูงสุด:</strong>
+    {% if sub.max_seats == -1 %}
+      ไม่จำกัด
+    {% else %}
+      {{ sub.max_seats }}
+    {% endif %}
+    &nbsp; | &nbsp;
+    <strong>ลงทะเบียนแล้ว:</strong> {{ sub.current_enrolled }}
+  </p>
+
+  <form method="post" action="{{ url_for('subject.subject_enroll', code=sub.subject_code) }}">
+    <button class="btn primary" type="submit">ลงทะเบียนวิชานี้</button>
+    <a class="btn" href="{{ url_for('subject.list_subjects') }}">กลับ</a>
+  </form>
+</div>
+{% endblock %}

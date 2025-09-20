@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}รายวิชาที่ลงได้ | {{ super() }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>รายวิชาที่ยังไม่ได้ลง</h2>
+  {% if subjects %}
+  <table>
+    <thead>
+      <tr>
+        <th>รหัสวิชา</th><th>ชื่อวิชา</th><th>หน่วยกิต</th><th>อาจารย์</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in subjects %}
+      <tr>
+        <td>{{ s.subject_code }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.credits }}</td>
+        <td>{{ s.instructor }}</td>
+        <td><a class="btn" href="{{ url_for('subject.subject_detail', code=s.subject_code) }}">รายละเอียด</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p>คุณได้ลงวิชาครบแล้ว</p>
+  {% endif %}
+</div>
+{% endblock %}
